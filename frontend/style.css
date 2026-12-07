@@ -82,38 +82,4 @@ body > canvas.sakuga-fx { width: var(--cutlist-fx-width, 100vw); height: var(--c
   .mast-help-link:focus-visible { outline: 2px solid #674db7; outline-offset: 4px; }
 }
 
-/* Falling-petal treatment inspired by https://codepen.io/MMidali/pen/zYoxyOY. */
-body {
-  isolation: isolate;
-  background: linear-gradient(150deg, var(--paper), #e6dfff) fixed;
-}
-.sakura-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.sakura-backdrop > span {
-  position: absolute;
-  inset: 0 auto auto var(--x);
-  width: var(--size);
-  height: calc(var(--size) * 0.68);
-  border-radius: 65% 22% 65% 32%;
-  background: linear-gradient(135deg, #e1d3fa, #ac92e1);
-  box-shadow: inset 0 -1px 0 #9478ce;
-  opacity: 0.56;
-  animation: cutlist-petal-fall var(--duration) var(--delay) linear infinite;
-}
-@keyframes cutlist-petal-fall {
-  0% { transform: translate3d(0, -24px, 0) rotate(12deg); }
-  36% { transform: translate3d(var(--drift), 36vh, 0) rotate(96deg); }
-  72% { transform: translate3d(0, 72vh, 0) rotate(214deg); }
-  100% { transform: translate3d(var(--drift), calc(100vh + 24px), 0) rotate(312deg); }
-}
-@media (max-width: 550px) {
-  .sakura-backdrop > span:nth-child(even) { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sakura-backdrop { display: none; }
-}
+body { background: linear-gradient(150deg, var(--paper), #e6dfff) fixed; }
