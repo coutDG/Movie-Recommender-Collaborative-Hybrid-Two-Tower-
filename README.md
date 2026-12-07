@@ -2,6 +2,8 @@
 
 Cutlist is a movie recommender trained on MovieLens 32M. Pick movies you liked, mark the ones you've already watched, and get up to 20 recommendations. The interface also has title search and semantic description search with a starter-movie keyword fallback.
 
+**[Open the live Movie Recommender](https://movie-recommender-collaborative-hyb.vercel.app/)**
+
 ## How recommendations work
 
 ```mermaid
