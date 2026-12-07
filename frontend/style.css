@@ -32,7 +32,7 @@ sakuga-tabs::part(tab) {
 /* Position the stock Sakuga hint below the header so it stays on-screen. */
 .mast-tooltip { margin-top: 0; z-index: 4; }
 .mast-tooltip::part(button), .mast-tooltip::part(tip) { font-family: var(--cutlist-font); }
-.mast-tooltip::part(button) { width: 44px; height: 44px; }
+.mast-tooltip::part(button) { width: 44px; height: 44px; touch-action: manipulation; }
 .mast-tooltip::part(tip) {
   inset: calc(100% + 12px) 0 auto auto;
   translate: none;

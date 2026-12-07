@@ -386,14 +386,7 @@
     activeSearchField().focus();
   });
   const modelHelp = byId("model-help");
-  let tooltipWasOpen = false;
-
-  modelHelp.addEventListener("pointerdown", () => {
-    tooltipWasOpen = modelHelp.open;
-  });
-  modelHelp.addEventListener("click", (event) => {
-    // Give touch visitors a chance to read the hint before navigating.
-    if (event.pointerType === "touch" && !tooltipWasOpen) return;
+  modelHelp.addEventListener("click", () => {
     window.location.assign(modelHelp.dataset.href);
   });
 
