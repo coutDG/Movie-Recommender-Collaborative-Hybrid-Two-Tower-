@@ -60,3 +60,24 @@ sakuga-tabs[data-last-selected]::part(tabs) {
   border-end-end-radius: 0;
 }
 body > canvas.sakuga-fx { width: var(--cutlist-fx-width, 100vw); height: var(--cutlist-fx-height, 100vh); }
+
+.mast-help-link { display: none; }
+@media (max-width: 550px), (hover: none) {
+  .mast-tooltip { display: none; }
+  .mast-help-link {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    border: var(--sk-bw) solid var(--sk-ink);
+    border-radius: 50%;
+    background: var(--sk-card);
+    color: var(--sk-ink);
+    box-shadow: 4px 5px 0 var(--sk-soft);
+    font-weight: 900;
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+  .mast-help-link:focus-visible { outline: 2px solid #674db7; outline-offset: 4px; }
+}
