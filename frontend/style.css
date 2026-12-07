@@ -1,0 +1,61 @@
+:root{color-scheme:light;--paper:#f1eeff;--ink:var(--sk-ink,#1d1a4a);--muted:#514a75;--line:#beb6e8;--accent:var(--sk-acc,#ff5fa8);--deep:var(--sk-ink,#1d1a4a);--cutlist-font:"Avenir Next","Nunito",-apple-system,"Segoe UI",system-ui,sans-serif;font-family:var(--cutlist-font)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}[hidden]{display:none!important}button,input{font:inherit}button,a,input{touch-action:manipulation}button:not(:disabled){cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,sakuga-button::part(button):focus-visible{outline:3px solid #5a4fd8;outline-offset:4px}.wrap{width:min(1250px,calc(100% - 72px));margin-inline:auto}.mast{border-bottom:1px solid var(--line)}.mast-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between}.wordmark{display:inline-flex;align-items:center;font-weight:950;font-size:1.65rem;letter-spacing:-.09em;text-decoration:none}.period{color:#6451bf}.mark{display:inline-flex;gap:3px;transform:skew(-20deg);margin-right:12px}.mark i{height:19px;width:4px;background:#6451bf}.mast-link{min-height:44px;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.9rem;text-decoration:none}.mast-link:hover,.hero-link:hover,.text-button:hover{text-decoration:underline}
+.hero{margin-top:30px;min-height:400px;background:var(--sk-card,#fff);color:var(--ink);display:grid;grid-template-columns:1.15fr 1fr;position:relative;border:var(--sk-bw,3.2px) solid var(--ink);border-radius:24px;box-shadow:var(--sk-sh,6px 7px 0 #b8b3ff)}.hero-copy{padding:42px 0 42px 48px;position:relative;z-index:2}.kicker{font-size:.75rem;letter-spacing:.18em;font-weight:800;margin:0 0 24px;display:flex;align-items:center;gap:9px}.kicker span{width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}h1,h2,h3,p{margin-top:0}.hero h1{font-weight:700;font-size:clamp(3.35rem,7.5vw,7.05rem);line-height:.85;letter-spacing:-.065em;margin:0 0 22px}.hero h1 em{font-weight:700;color:#5142a6}.hero-copy>p:not(.kicker){font-size:1rem;line-height:1.5;color:var(--muted);margin-bottom:12px}.hero-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:800;text-decoration:none}.hero-art{position:relative;overflow:hidden;border-radius:0 20px 20px 0;background:var(--sk-soft,#b8b3ff);clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}.halftone{position:absolute;inset:0;background:radial-gradient(circle,#5a4fd8 1px,transparent 1.4px) 0 0/8px 8px;opacity:.28;mask-image:linear-gradient(125deg,transparent 25%,#000 64%)}.frame{position:absolute;inset:16% 19%;transform:rotate(-12deg);border:4px solid var(--deep);box-shadow:9px 10px 0 var(--deep);border-radius:15px}.frame:before,.frame:after,.frame i{content:"";position:absolute;width:23px;height:23px;border:solid var(--deep)}.frame:before{top:15px;left:15px;border-width:3px 0 0 3px}.frame:after{bottom:15px;right:15px;border-width:0 3px 3px 0}.frame i:first-child{right:15px;top:15px;border-width:3px 3px 0 0}.frame i:last-child{left:15px;bottom:15px;border-width:0 0 3px 3px}.art-copy{position:absolute;inset:0;display:grid;place-content:center;text-align:center;transform:rotate(-12deg);color:var(--deep);font-weight:900;font-size:clamp(3rem,8vw,8rem);letter-spacing:-.045em;line-height:.82}.art-copy span{position:absolute;left:calc(50% + .66em);top:calc(50% + .33em);color:#fff}
+.picker,.results{padding-top:58px;scroll-margin-top:18px}.section-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:24px}.section-head h2{font-size:clamp(2.45rem,5.3vw,4.25rem);letter-spacing:-.055em;line-height:1;margin:0 0 9px}.section-head p{color:var(--muted);margin:0;line-height:1.5}.catalogue-count{color:var(--muted);font-size:.85rem;white-space:nowrap}.picker-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:25px;align-items:start}.browser{min-width:0}.find .search-label{display:block;font-weight:800;margin-bottom:8px;font-size:.9rem}.find sakuga-input{display:block;--sk-input-width:100%;min-width:0}.find sakuga-input::part(input):focus-visible{outline:2px solid #674db7;outline-offset:4px}.genre-strip{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:9px 4px 11px;margin:10px 0 5px}.genre-strip sakuga-tabs{display:inline-block;min-width:max-content;white-space:nowrap}#genre-panel:focus-visible{outline:2px solid #674db7;outline-offset:4px}.small-status{color:var(--muted);font-size:.85rem;margin:8px 0 12px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{min-width:0;border:var(--sk-bw,3.2px) solid var(--ink);border-radius:var(--sk-r,15px);background:var(--sk-card,#fff);box-shadow:var(--sk-sh,6px 7px 0 #b8b3ff);display:flex;flex-direction:column}.poster{aspect-ratio:2/3;background:#dcd7ff;border-bottom:var(--sk-bw,3.2px) solid var(--ink);border-radius:calc(var(--sk-r,15px) - 3px) calc(var(--sk-r,15px) - 3px) 0 0;position:relative;overflow:hidden;display:grid;place-items:center}.poster:before{content:"CUTLIST";font-weight:900;font-size:clamp(.8rem,2.4vw,1.8rem);letter-spacing:.05em;color:#5142a6}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card-body{padding:10px;display:flex;flex:1;flex-direction:column}.card h3{font-size:1rem;line-height:1.2;margin:0 0 4px;overflow-wrap:anywhere}.card p{color:var(--muted);font-size:.77rem;line-height:1.4;margin:0 0 7px}.card-controls{margin-top:auto;display:grid}.card-controls sakuga-checkbox::part(label){min-height:44px;white-space:normal}.card[data-liked=true]{background:#fff3fb;box-shadow:6px 7px 0 var(--sk-acc,#ff5fa8)}
+.queue{position:sticky;top:18px;background:var(--sk-card,#fff);border:var(--sk-bw,3.2px) solid var(--ink);border-radius:var(--sk-r,15px);box-shadow:var(--sk-sh,6px 7px 0 #b8b3ff);padding:17px}.queue-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.queue-head h3{font-size:1.75rem;letter-spacing:-.06em;margin:0}.text-button{border:0;background:none;color:var(--ink);min-height:44px;padding:0 3px;font-size:.84rem;font-weight:700}.text-button:disabled{color:#70688e}.counts{display:flex;gap:14px;border-block:1px solid var(--line);padding:11px 0;margin:6px 0 12px;font-size:.83rem}.counts strong{font-size:1.05rem}.queue p{color:var(--muted);font-size:.86rem;line-height:1.45;margin-bottom:12px}.selection-list{margin:0 0 12px;padding:0;list-style:none;max-height:210px;overflow:auto}.selection-list:empty{display:none}.selection-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--line);font-size:.86rem}.selection-list button{border:0;background:transparent;min-width:44px;min-height:44px;font-size:1.3rem;color:var(--ink)}.queue sakuga-button{display:block;width:100%}.queue sakuga-button::part(button){width:100%;min-height:47px;padding-inline:16px}.plain-action{margin-top:16px;min-height:44px;border:var(--sk-bw,3.2px) solid var(--ink);border-radius:var(--sk-r,15px);box-shadow:var(--sk-sh,6px 7px 0 #b8b3ff);padding:0 14px;background:var(--sk-card,#fff);color:var(--ink);font-weight:800}.plain-action:hover{background:#ece7ff}.result-cards{grid-template-columns:repeat(5,minmax(0,1fr))}.footer{border-top:1px solid var(--line);margin-top:54px;padding-block:22px;display:flex;gap:20px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.78rem;line-height:1.5}.footer .wordmark{color:var(--ink);font-size:1.2rem}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.result-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:750px){.wrap{width:calc(100% - 36px)}.mast-inner{min-height:58px}.hero{margin-top:18px;min-height:325px;grid-template-columns:1.5fr .8fr}.hero-copy{padding:30px 0 30px 21px}.hero-art .frame{inset:24% 17%}.art-copy{font-size:clamp(1.6rem,7vw,3.2rem)}.picker,.results{padding-top:38px}.picker-layout{grid-template-columns:minmax(0,1fr)}.queue{grid-row:1;position:static}.queue sakuga-button{max-width:280px}.result-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:470px){.wrap{width:calc(100% - 28px)}.hero{grid-template-columns:1fr}.hero-art{display:none}.hero h1{font-size:3.8rem}.hero-copy{padding:29px 18px}.section-head{align-items:flex-start;flex-direction:column;gap:8px}.cards,.result-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.footer{align-items:flex-start;flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Keep the effects canvas from widening the page. */
+html, body { overflow-x: clip; }
+
+/* Use the same family inside Sakuga's exposed control parts. */
+sakuga-button::part(button),
+sakuga-input::part(input),
+sakuga-checkbox::part(label),
+sakuga-tabs::part(tab) {
+  font-family: var(--cutlist-font);
+}
+/* Search modes share the Sakuga tab palette and keep their shadow room. */
+.search-mode-strip { padding: 4px 7px 14px 3px; margin: 0 0 9px; max-width: 100%; }
+.search-mode-strip sakuga-tabs::part(tab) { min-height: 44px; }
+.search-hint { margin: 12px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+@media (max-width: 340px) {
+  .search-mode-strip { overflow-x: auto; }
+  .search-mode-strip sakuga-tabs { min-width: max-content; }
+}
+
+.mast-nav{display:flex;align-items:center;gap:18px}
+@media(max-width:550px){.mast-nav{gap:12px}.mast-nav .mast-link{font-size:.8rem}}
+
+/* Position the stock Sakuga hint below the header so it stays on-screen. */
+.mast-tooltip { margin-top: 0; z-index: 4; }
+.mast-tooltip::part(button), .mast-tooltip::part(tip) { font-family: var(--cutlist-font); }
+.mast-tooltip::part(button) { width: 44px; height: 44px; }
+.mast-tooltip::part(tip) {
+  inset: calc(100% + 12px) 0 auto auto;
+  translate: none;
+  transform-origin: 90% -12%;
+  max-width: min(220px, calc(100vw - 48px));
+}
+.mast-tooltip::part(tip)::before, .mast-tooltip::part(tip)::after {
+  left: auto;
+  right: 12px;
+  top: auto;
+  bottom: 100%;
+  margin-left: 0;
+  rotate: 180deg;
+}
+.mast-tooltip::part(tip)::before { right: 15px; bottom: calc(100% - 4.5px); }
+
+/* The last indicator spans the rail's trailing border as well as the tab. */
+sakuga-tabs[data-last-selected]::part(indicator) {
+  box-sizing: content-box;
+  padding-inline-end: 1px;
+}
+sakuga-tabs[data-last-selected]::part(tabs) {
+  border-inline-end-color: transparent;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}

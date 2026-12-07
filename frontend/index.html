@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="cutlist-api" content="">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1eeff">
+<title>Cutlist — Find your next movie</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/sakuga/button.js"></script>
+<script defer src="vendor/sakuga/checkbox.js"></script>
+<script defer src="vendor/sakuga/input.js"></script>
+<script defer src="vendor/sakuga/tabs.js"></script>
+<script defer src="tab-edges.js"></script>
+<script defer src="vendor/sakuga/tooltip.js"></script>
+<script defer src="movies.js"></script>
+<script defer src="starter-descriptions.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner"><a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> CUTLIST<span class="period">.</span></a><sakuga-tooltip id="model-help" class="mast-tooltip" label="Open the model flowchart" text="How Cutlist ranks your movies. Activate to open the model flowchart." data-href="how-it-works.html"></sakuga-tooltip></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy"><p class="kicker"><span></span> THE MOVIE FINDER</p><h1 id="hero-title">Find your<br>next <em>movie.</em></h1><p>Pick a few movies you liked. We’ll find something new to watch.</p><a href="#picker" class="hero-link">Pick your movies <span aria-hidden="true">↓</span></a></div>
+  <div class="hero-art" aria-hidden="true"><div class="halftone"></div><div class="frame"><i></i><i></i></div><span class="art-copy">NEXT<br>CUT<span>.</span></span></div>
+</section>
+<section id="picker" class="picker" aria-labelledby="picker-title">
+  <div class="section-head"><div><h2 id="picker-title">Set the scene.</h2><p>Liked movies shape your picks. Watched movies stay out of the results.</p></div><span id="catalogue-count" class="catalogue-count"></span></div>
+  <div class="picker-layout">
+    <div class="browser">
+      <div class="search-mode-strip">
+        <sakuga-tabs id="search-mode" label="Search type">
+          <option value="title">Find a movie</option>
+          <option value="description">Describe a movie</option>
+        </sakuga-tabs>
+      </div>
+      <section id="title-panel" role="tabpanel" aria-label="Find a movie">
+        <form id="movie-search" class="find" role="search" aria-label="Find a movie">
+          <sakuga-input id="title-search" name="q" type="search" label="Find a movie by title or year" placeholder="Search by title or year…"></sakuga-input>
+        </form>
+      </section>
+      <section id="description-panel" role="tabpanel" aria-label="Describe a movie" hidden>
+        <form id="description-form" class="find" role="search" aria-label="Search movie descriptions">
+          <sakuga-input id="description-search" name="description" type="search" label="Describe a movie" placeholder="e.g. A crew plans a casino heist…"></sakuga-input>
+          <p class="search-hint">Search the starter movies by plot, setting, or theme.</p>
+        </form>
+      </section>
+      <div class="genre-strip">
+        <sakuga-tabs id="genres" label="Movie genres">
+          <option value="All">All</option>
+          <option value="Action">Action</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Drama">Drama</option>
+          <option value="Sci-Fi">Sci-Fi</option>
+          <option value="Thriller">Thriller</option>
+          <option value="Animation">Animation</option>
+        </sakuga-tabs>
+      </div>
+      <section id="genre-panel" role="tabpanel" aria-label="All movies" tabindex="0">
+        <p id="search-status" class="small-status" aria-live="polite"></p>
+        <div id="cards" class="cards"></div>
+        <button type="button" id="show-more" class="plain-action" hidden>Show more movies <span aria-hidden="true">↓</span></button>
+      </section>
+    </div>
+    <aside class="queue" aria-labelledby="queue-title">
+      <div class="queue-head"><h3 id="queue-title">Your picks</h3><button type="button" id="reset" class="text-button" disabled>Clear</button></div>
+      <div class="counts" aria-live="polite"><span><strong id="likes-count">0</strong> liked</span><span><strong id="seen-count">0</strong> watched</span></div>
+      <p id="queue-tip">Add 3–5 likes for a better starting point, or see what’s popular.</p>
+      <ul id="selection-list" class="selection-list" aria-label="Selected movies"></ul>
+      <sakuga-button id="recommend">See popular movies</sakuga-button>
+      <p id="recommendation-status" class="small-status" role="status"></p>
+    </aside>
+  </div>
+</section>
+<section id="results" class="results" aria-labelledby="results-title" hidden>
+  <div class="section-head"><div><h2 id="results-title" tabindex="-1"></h2><p id="results-note"></p></div></div>
+  <div id="result-cards" class="cards result-cards"></div>
+</section>
+</main>
+<footer class="wrap footer"><span class="wordmark">CUTLIST<span class="period">.</span></span><span>Movie data and posters from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. <a href="how-it-works.html">Model flowchart</a></span></footer>
+</body>
+</html>

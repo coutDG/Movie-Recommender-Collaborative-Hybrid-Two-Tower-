@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+data/
+checkpoints/
+artifacts/*
+!artifacts/serving_32m/

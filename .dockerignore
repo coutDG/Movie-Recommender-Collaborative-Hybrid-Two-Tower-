@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!backend/
+!backend/*.py
+!backend/requirements.txt
+!artifacts/
+!artifacts/serving_32m/
+!artifacts/serving_32m/model.npz
+!artifacts/serving_32m/catalogue.json
+!artifacts/serving_32m/policy.json
+

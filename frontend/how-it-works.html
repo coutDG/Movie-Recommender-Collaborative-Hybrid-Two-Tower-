@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1eeff">
+<title>How it works — Cutlist</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="flow.css">
+<script defer src="vendor/sakuga/button.js"></script>
+<script defer src="vendor/sakuga/tabs.js"></script>
+<script defer src="tab-edges.js"></script>
+<script defer src="flow.js"></script>
+</head>
+<body class="flow-page">
+<header class="mast"><div class="wrap mast-inner">
+  <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> CUTLIST<span class="period">.</span></a>
+  <sakuga-button id="back-to-picker" variant="secondary"><span aria-hidden="true">← </span>Back</sakuga-button>
+</div></header>
+<main class="wrap flow-main">
+  <section class="flow-hero" aria-labelledby="flow-title">
+    <div><h1 id="flow-title">How Cutlist<br>picks your <em>movies.</em></h1>
+    <p>Follow your likes through WALS, the Two-Tower model, and the final ranking.</p></div>
+    <aside class="flow-note"><strong>What this diagram shows</strong><p>The WALS + Two-Tower blend was evaluated offline. The live movie picker currently runs local Item-CF, with Popularity when you have no usable likes.</p></aside>
+  </section>
+
+  <section class="flow-explorer" aria-labelledby="explorer-title">
+    <div class="section-head"><div><h2 id="explorer-title">Follow a request</h2><p>Choose a scenario, then step through the route.</p></div></div>
+    <div class="flow-toolbar">
+      <div class="flow-tabs">
+        <sakuga-tabs id="scenario" label="Recommendation scenario">
+          <option value="normal">With likes</option>
+          <option value="empty">No likes</option>
+          <option value="partial">WALS unavailable</option>
+          <option value="offline">API offline</option>
+        </sakuga-tabs>
+      </div>
+      <sakuga-button id="flow-next">Next step</sakuga-button>
+    </div>
+    <div id="scenario-panel" role="tabpanel" aria-label="With likes">
+      <p id="flow-status" class="flow-status" aria-live="polite"></p>
+
+      <article class="flow-node flow-center" id="request-node">
+        <p class="flow-tag">01 · Request</p>
+        <h3>Your liked and watched movies</h3>
+        <p>Likes tell us what to look for. Watched movies are excluded from the results.</p>
+      </article>
+      <div class="flow-arrow" aria-hidden="true">↓</div>
+
+      <div class="flow-branches" aria-label="Retrieval routes">
+        <article class="flow-node flow-model" id="wals-node">
+          <p class="flow-tag">02 · Collaborative retrieval</p>
+          <h3>WALS</h3>
+          <p>Use the liked movie IDs to solve for a temporary <strong>64-dimensional taste vector</strong> against fixed movie factors.</p>
+          <div class="flow-node-foot">Dot product → top 100 unseen movies</div>
+        </article>
+        <article class="flow-node flow-model" id="tower-node">
+          <p class="flow-tag">02 · Hybrid retrieval</p>
+          <h3>Two-Tower</h3>
+          <p>The User Tower combines movie IDs, descriptions, and genres from your likes. It compares your <strong>64-dimensional vector</strong> with precomputed movie vectors.</p>
+          <div class="flow-node-foot">Dot product → top 100 unseen movies</div>
+        </article>
+        <article class="flow-node flow-model flow-fallback" id="fallback-node">
+          <p class="flow-tag">02 · Fallback</p>
+          <h3 id="fallback-title">Popularity</h3>
+          <p id="fallback-body">With no usable likes, rank movies by positive training rating count.</p>
+          <div class="flow-node-foot" id="fallback-foot">Filter out watched movies</div>
+        </article>
+      </div>
+
+      <div class="flow-arrow" aria-hidden="true">↓</div>
+      <article class="flow-node flow-center" id="merge-node">
+        <p class="flow-tag">03 · Ranking</p>
+        <h3 id="merge-title">Weighted rank fusion</h3>
+        <p id="merge-body">Combine the two lists by rank. Movies that rank high in both lists get credit from both channels.</p>
+        <div class="flow-weights" id="flow-weights" aria-label="WALS weight 75 percent, Two-Tower weight 25 percent">
+          <span>75% WALS</span><span>25% Two-Tower</span>
+        </div>
+      </article>
+      <div class="flow-arrow" aria-hidden="true">↓</div>
+      <article class="flow-node flow-center flow-output" id="output-node">
+        <p class="flow-tag">04 · Results</p>
+        <h3>Up to 20 recommendations</h3>
+        <p id="output-body">Return the highest-ranked movies with liked and watched titles removed.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="flow-towers" id="two-tower" aria-labelledby="tower-title">
+    <div class="section-head"><div><h2 id="tower-title">Inside the Two-Tower</h2><p>Two different inputs produce vectors in the same 64-dimensional space.</p></div></div>
+    <div class="flow-tower-grid">
+      <article class="flow-node flow-tower">
+        <p class="flow-tag">Online · once per request</p>
+        <h3>User Tower</h3>
+        <ul class="flow-features">
+          <li>Shared unknown-user embedding</li>
+          <li>Pooled embeddings of liked movie IDs</li>
+          <li>Pooled 384-dimensional SBERT description vectors and genre preferences</li>
+          <li>Rating statistics marked unavailable for visitors</li>
+        </ul>
+        <div class="flow-node-foot">↓ User vector · 64 dimensions</div>
+      </article>
+      <article class="flow-node flow-tower">
+        <p class="flow-tag">Offline · once per model export</p>
+        <h3>Movie Tower</h3>
+        <ul class="flow-features">
+          <li>Learned movie ID embedding</li>
+          <li>Frozen 384-dimensional SBERT description vector</li>
+          <li>MovieLens genres and a text availability flag</li>
+          <li>Rating count, average rating, and like fraction from training data</li>
+        </ul>
+        <div class="flow-node-foot">↓ Movie vector · 64 dimensions</div>
+      </article>
+    </div>
+    <div class="flow-arrow" aria-hidden="true">↓</div>
+    <article class="flow-node flow-center flow-output">
+      <h3>Compare with a dot product</h3>
+      <p>Score the visitor’s vector against the saved movie vectors and keep the 100 highest scoring unseen movies.</p>
+    </article>
+    <p class="flow-training"><strong>What the towers learn:</strong> During training, a movie rated at least 4 stars is a positive target. Its user’s earlier likes form the history, and other targets in the batch provide comparisons. Both towers learn together. The SBERT text encoder stays frozen.</p>
+  </section>
+</main>
+<footer class="wrap footer"><a class="wordmark" href="index.html">CUTLIST<span class="period">.</span></a></footer>
+</body>
+</html>
