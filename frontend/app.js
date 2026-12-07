@@ -21,7 +21,7 @@
   let limit = PAGE_SIZE;
   let searchTimer;
   let searchRequest;
-  const SEARCH_CACHE_KEY = "cutlist-search-v1:" + apiBase;
+  const SEARCH_CACHE_KEY = "cutlist-search-v2:" + apiBase;
   const SEARCH_CACHE_LIMIT = 24;
   const searchCache = new Map();
   let latestSearch;
