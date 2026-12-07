@@ -59,3 +59,4 @@ sakuga-tabs[data-last-selected]::part(tabs) {
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }
+body > canvas.sakuga-fx { width: var(--cutlist-fx-width, 100vw); height: var(--cutlist-fx-height, 100vh); }

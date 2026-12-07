@@ -1,6 +1,15 @@
 (() => {
   "use strict";
   const { movies, starters, popular, neighbors } = window.CUTLIST_DATA;
+  // Match the Sakuga canvas's CSS box to the dimensions its renderer uses.
+  function syncEffectsViewport() {
+    document.documentElement.style.setProperty("--cutlist-fx-width", window.innerWidth + "px");
+    document.documentElement.style.setProperty("--cutlist-fx-height", window.innerHeight + "px");
+  }
+  syncEffectsViewport();
+  window.addEventListener("resize", syncEffectsViewport);
+  window.visualViewport?.addEventListener("resize", syncEffectsViewport);
+
   const liked = new Set();
   const watched = new Set();
   const byId = (id) => document.getElementById(id);
