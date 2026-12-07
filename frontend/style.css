@@ -85,8 +85,8 @@ body > canvas.sakuga-fx { width: var(--cutlist-fx-width, 100vw); height: var(--c
 body { background: linear-gradient(150deg, var(--paper), #e6dfff) fixed; }
 
 /* The image stays in its own viewport layer while the picker scrolls. */
-.picker-page { isolation: isolate; }
-.picker-page::before {
+.picker-page, .flow-page { isolation: isolate; }
+.picker-page::before, .flow-page::before {
   content: "";
   position: fixed;
   inset: 0;
