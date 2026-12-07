@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 
 import numpy as np
 
@@ -22,19 +23,32 @@ class Recommender:
         self.wals_base = self.factors.T @ self.factors
         self.wals_base.flat[:: self.wals_base.shape[0] + 1] += float(self.arrays["regularization"])
 
-    def search(self, query, limit):
-        starts, contains = [], []
-        query = query.strip().casefold()
-        if not query:
+    def search(self, query, limit, genre=None):
+        terms = re.findall(r"\w+", query.casefold())
+        if not terms:
             return []
+        years = {term for term in terms if len(term) == 4 and term.isascii() and term.isdecimal()}
+        title_terms = [term for term in terms if term not in years]
+        phrase = " ".join(title_terms)
+        starts, contains = [], []
         for title, movie_id in self.search_titles:
-            if title.startswith(query):
-                starts.append(movie_id)
+            if not all(term in title for term in title_terms):
+                continue
+            movie = self.movies[movie_id]
+            if years:
+                # A four-digit token can also belong to a title, such as 2001.
+                title_without_year = re.sub(r" \(\d{4}\)$", "", title)
+                if not (years - {str(movie["release_year"])}).issubset(re.findall(r"\w+", title_without_year)):
+                    continue
+            if genre and genre not in movie["genres"]:
+                continue
+            if title.startswith(phrase):
+                starts.append(movie)
                 if len(starts) == limit:
                     break
-            elif len(contains) < limit and query in title:
-                contains.append(movie_id)
-        return [self.movies[movie_id] for movie_id in (starts + contains)[:limit]]
+            elif len(contains) < limit:
+                contains.append(movie)
+        return (starts + contains)[:limit]
 
     def wals_scores(self, rows):
         liked = self.factors[rows]

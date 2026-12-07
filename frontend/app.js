@@ -19,11 +19,11 @@
   let searchMode = "title";
   const activeSearchField = () => byId(searchMode === "title" ? "title-search" : "description-search");
   let limit = PAGE_SIZE;
-  let descriptionTimer;
-  let descriptionRequest;
-  let descriptionResult;
+  let searchTimer;
+  let searchRequest;
+  let catalogueResult;
 
-  function renderSemanticResults(picks) {
+  function renderCatalogueResults(picks, mode) {
     for (const pick of picks) {
       movies[pick.movie_id] ??= {
         title: pick.title, year: pick.release_year, genres: pick.genres, poster: pick.poster_path,
@@ -31,24 +31,24 @@
     }
     byId("cards").replaceChildren(...picks.slice(0, limit).map((pick) => movieCard(pick.movie_id)));
     byId("search-status").textContent = picks.length
-      ? "Showing " + Math.min(limit, picks.length) + " semantic matches"
-      : "No matches for this genre.";
+      ? "Showing " + Math.min(limit, picks.length) + (mode === "title" ? " title matches" : " semantic matches")
+      : mode === "title" ? "No matches. Try another title or year." : "No matches for this genre.";
     byId("show-more").hidden = picks.length <= limit;
   }
 
-  async function searchDescriptions(query, key) {
+  async function searchCatalogue(query, key, mode) {
     const controller = new AbortController();
-    descriptionRequest = controller;
+    searchRequest = controller;
     const timeout = setTimeout(() => controller.abort("timeout"), 75000);
-    const params = new URLSearchParams({ q: query, limit: "48" });
+    const params = new URLSearchParams({ q: query.slice(0, mode === "title" ? 200 : 500), limit: "48" });
     if (genre !== "All") params.set("genre", genre);
     try {
-      const response = await fetch(apiBase + "/movies/semantic?" + params, { signal: controller.signal });
-      if (!response.ok) throw new Error("Semantic search unavailable.");
+      const response = await fetch(apiBase + (mode === "title" ? "/movies/search?" : "/movies/semantic?") + params, { signal: controller.signal });
+      if (!response.ok) throw new Error("Catalogue search unavailable.");
       const { movies: picks } = await response.json();
       if (controller.signal.aborted) return;
-      descriptionResult = { key, picks };
-      renderSemanticResults(picks);
+      catalogueResult = { key, picks };
+      renderCatalogueResults(picks, mode);
     } catch {
       if (!controller.signal.aborted || controller.signal.reason === "timeout") {
         filterMovies(true);
@@ -165,19 +165,20 @@
     for (const token of tokens) frequency.set(token, (frequency.get(token) || 0) + 1);
   }
 
-  function filterMovies(keywordFallback = false) {
-    clearTimeout(descriptionTimer);
-    descriptionRequest?.abort();
+  function filterMovies(localFallback = false) {
+    clearTimeout(searchTimer);
+    searchRequest?.abort();
     const query = activeSearchField().value.trim();
-    if (!keywordFallback && searchMode === "description" && query.length >= 3) {
-      const key = JSON.stringify([query, genre]);
-      if (descriptionResult?.key === key) {
-        renderSemanticResults(descriptionResult.picks);
+    if (!localFallback && query.length >= (searchMode === "title" ? 1 : 3)) {
+      const mode = searchMode;
+      const key = JSON.stringify([mode, query, genre]);
+      if (catalogueResult?.key === key) {
+        renderCatalogueResults(catalogueResult.picks, mode);
         return;
       }
-      byId("search-status").textContent = "Searching movie descriptions…";
+      byId("search-status").textContent = mode === "title" ? "Searching the full catalogue…" : "Searching movie descriptions…";
       byId("show-more").hidden = true;
-      descriptionTimer = setTimeout(() => searchDescriptions(query, key), 400);
+      searchTimer = setTimeout(() => searchCatalogue(query, key, mode), 400);
       return;
     }
     const terms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
@@ -210,8 +211,10 @@
       : searchMode === "description"
         ? "No matches. Try a different plot detail or genre."
         : "No matches. Try another title or genre.";
-    if (keywordFallback) {
-      byId("search-status").textContent += " Showing keyword results while semantic search is unavailable.";
+    if (localFallback) {
+      byId("search-status").textContent += searchMode === "title"
+        ? " Full catalogue unavailable. Showing starter movies."
+        : " Showing keyword results while semantic search is unavailable.";
     }
     byId("show-more").hidden = matched.length <= limit;
   }

@@ -50,8 +50,9 @@ def popular(request: Request, top_k: int = Query(20, ge=1, le=20)):
 
 @app.get("/movies/search")
 def search(request: Request, q: str = Query(min_length=1, max_length=200),
-           limit: int = Query(20, ge=1, le=50)):
-    return {"movies": request.app.state.engine.search(q, limit)}
+           limit: int = Query(20, ge=1, le=50),
+           genre: str | None = Query(default=None, max_length=32)):
+    return {"movies": request.app.state.engine.search(q, limit, genre)}
 
 
 @app.get("/movies/semantic")
