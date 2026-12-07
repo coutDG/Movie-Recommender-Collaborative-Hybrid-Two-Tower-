@@ -64,7 +64,8 @@ def semantic_search(request: Request, q: str = Query(min_length=3, max_length=50
     semantic = request.app.state.semantic
     if semantic is None:
         raise HTTPException(503, "Semantic search is unavailable.")
-    return {"movies": semantic.search(query, genre, limit)}
+    movies, source = semantic.search(query, genre, limit)
+    return {"movies": movies, "source": source}
 
 
 @app.get("/movies/{movie_id}")

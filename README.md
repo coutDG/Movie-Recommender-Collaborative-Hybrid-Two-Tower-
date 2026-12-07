@@ -37,7 +37,7 @@ flowchart LR
     MV --> Dot
 ```
 
-The model learned from positive targets of 4 stars or higher. Ratings across the full scale contribute to the prior-rating statistics used in training. A new browser session supplies likes and watched IDs, so the API uses the learned unknown-user embedding and marks viewer rating statistics as unavailable. Movie overview embeddings are exported with the serving bundle. The recommendation endpoint uses them without running an encoder. The semantic endpoint uses a quantized MiniLM query encoder and compares the query against the saved overview embeddings with cosine similarity.
+The model learned from positive targets of 4 stars or higher. Ratings across the full scale contribute to the prior-rating statistics used in training. A new browser session supplies likes and watched IDs, so the API uses the learned unknown-user embedding and marks viewer rating statistics as unavailable. Movie overview embeddings are exported with the serving bundle. The recommendation endpoint uses them without running an encoder. The semantic endpoint uses a quantized MiniLM query encoder and compares the query against the saved overview embeddings with cosine similarity. With `QDRANT_URL` and a read-only `QDRANT_API_KEY` configured on Render, it searches the `cutlist_movies` collection of 86,002 vectors and falls back to the local index if Qdrant is unavailable.
 
 ## Evaluation
 
