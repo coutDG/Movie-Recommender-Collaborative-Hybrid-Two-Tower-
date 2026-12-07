@@ -11,7 +11,7 @@
     return node;
   };
   const PAGE_SIZE = 12;
-  const apiBase = (document.querySelector('meta[name="cutlist-api"]')?.content || "").replace(/\/+$/, "");
+  const apiBase = window.CUTLIST_API_URL || "";
   let pendingRecommendation;
   const recommendButton = byId("recommend");
   const recommendationStatus = byId("recommendation-status");
@@ -19,6 +19,44 @@
   let searchMode = "title";
   const activeSearchField = () => byId(searchMode === "title" ? "title-search" : "description-search");
   let limit = PAGE_SIZE;
+  let descriptionTimer;
+  let descriptionRequest;
+  let descriptionResult;
+
+  function renderSemanticResults(picks) {
+    for (const pick of picks) {
+      movies[pick.movie_id] ??= {
+        title: pick.title, year: pick.release_year, genres: pick.genres, poster: pick.poster_path,
+      };
+    }
+    byId("cards").replaceChildren(...picks.slice(0, limit).map((pick) => movieCard(pick.movie_id)));
+    byId("search-status").textContent = picks.length
+      ? "Showing " + Math.min(limit, picks.length) + " semantic matches"
+      : "No matches for this genre.";
+    byId("show-more").hidden = picks.length <= limit;
+  }
+
+  async function searchDescriptions(query, key) {
+    const controller = new AbortController();
+    descriptionRequest = controller;
+    const timeout = setTimeout(() => controller.abort("timeout"), 75000);
+    const params = new URLSearchParams({ q: query, limit: "48" });
+    if (genre !== "All") params.set("genre", genre);
+    try {
+      const response = await fetch(apiBase + "/movies/semantic?" + params, { signal: controller.signal });
+      if (!response.ok) throw new Error("Semantic search unavailable.");
+      const { movies: picks } = await response.json();
+      if (controller.signal.aborted) return;
+      descriptionResult = { key, picks };
+      renderSemanticResults(picks);
+    } catch {
+      if (!controller.signal.aborted || controller.signal.reason === "timeout") {
+        filterMovies(true);
+      }
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
 
   function clearResults() {
     pendingRecommendation?.abort();
@@ -127,8 +165,21 @@
     for (const token of tokens) frequency.set(token, (frequency.get(token) || 0) + 1);
   }
 
-  function filterMovies() {
+  function filterMovies(keywordFallback = false) {
+    clearTimeout(descriptionTimer);
+    descriptionRequest?.abort();
     const query = activeSearchField().value.trim();
+    if (!keywordFallback && searchMode === "description" && query.length >= 3) {
+      const key = JSON.stringify([query, genre]);
+      if (descriptionResult?.key === key) {
+        renderSemanticResults(descriptionResult.picks);
+        return;
+      }
+      byId("search-status").textContent = "Searching movie descriptions…";
+      byId("show-more").hidden = true;
+      descriptionTimer = setTimeout(() => searchDescriptions(query, key), 400);
+      return;
+    }
     const terms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const eligible = starters.filter((id) => genre === "All" || movies[id].genres.includes(genre));
     let matched;
@@ -159,6 +210,9 @@
       : searchMode === "description"
         ? "No matches. Try a different plot detail or genre."
         : "No matches. Try another title or genre.";
+    if (keywordFallback) {
+      byId("search-status").textContent += " Showing keyword results while semantic search is unavailable.";
+    }
     byId("show-more").hidden = matched.length <= limit;
   }
 

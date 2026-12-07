@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .recommender import Recommender
 from .schemas import RecommendationRequest
+from .semantic import SemanticSearch
 
 DEFAULT_BUNDLE = Path(__file__).resolve().parents[1] / "artifacts/serving_32m"
 
@@ -15,6 +16,8 @@ DEFAULT_BUNDLE = Path(__file__).resolve().parents[1] / "artifacts/serving_32m"
 @asynccontextmanager
 async def lifespan(app):
     app.state.engine = Recommender(Path(os.getenv("SERVING_BUNDLE", str(DEFAULT_BUNDLE))))
+    directory = Path(os.getenv("SEMANTIC_MODEL_DIR", str(DEFAULT_BUNDLE.parent / "semantic_encoder")))
+    app.state.semantic = SemanticSearch(directory, app.state.engine) if directory.is_dir() else None
     yield
 
 
@@ -49,6 +52,19 @@ def popular(request: Request, top_k: int = Query(20, ge=1, le=20)):
 def search(request: Request, q: str = Query(min_length=1, max_length=200),
            limit: int = Query(20, ge=1, le=50)):
     return {"movies": request.app.state.engine.search(q, limit)}
+
+
+@app.get("/movies/semantic")
+def semantic_search(request: Request, q: str = Query(min_length=3, max_length=500),
+                    genre: str | None = Query(default=None, max_length=32),
+                    limit: int = Query(24, ge=1, le=50)):
+    query = q.strip()
+    if len(query) < 3:
+        raise HTTPException(422, "Enter at least three characters.")
+    semantic = request.app.state.semantic
+    if semantic is None:
+        raise HTTPException(503, "Semantic search is unavailable.")
+    return {"movies": semantic.search(query, genre, limit)}
 
 
 @app.get("/movies/{movie_id}")

@@ -1,6 +1,6 @@
 # Cutlist
 
-Cutlist is a movie recommender trained on MovieLens 32M. Pick movies you liked, mark the ones you've already watched, and get up to 20 recommendations. The interface also has title search and a description keyword search over its starter movies.
+Cutlist is a movie recommender trained on MovieLens 32M. Pick movies you liked, mark the ones you've already watched, and get up to 20 recommendations. The interface also has title search and semantic description search with a starter-movie keyword fallback.
 
 ## How recommendations work
 
@@ -37,7 +37,7 @@ flowchart LR
     MV --> Dot
 ```
 
-The model learned from positive targets of 4 stars or higher. Ratings across the full scale contribute to the prior-rating statistics used in training. A new browser session supplies likes and watched IDs, so the API uses the learned unknown-user embedding and marks viewer rating statistics as unavailable. Movie overview embeddings are exported with the serving bundle. The API can use them without running SBERT at request time. Free-text semantic search is a separate feature planned for later.
+The model learned from positive targets of 4 stars or higher. Ratings across the full scale contribute to the prior-rating statistics used in training. A new browser session supplies likes and watched IDs, so the API uses the learned unknown-user embedding and marks viewer rating statistics as unavailable. Movie overview embeddings are exported with the serving bundle. The recommendation endpoint uses them without running an encoder. The semantic endpoint uses a quantized MiniLM query encoder and compares the query against the saved overview embeddings with cosine similarity.
 
 ## Evaluation
 
@@ -75,12 +75,15 @@ Open [Cutlist](http://127.0.0.1:8000/) or the [interactive API docs](http://127.
 | `POST /recommendations` | Submit `liked_movie_ids`, `watched_movie_ids`, and optional `top_k` |
 | `GET /recommendations/popular` | Get popular movies from the training data |
 | `GET /movies/search?q=shawshank` | Search 87,585 catalogue titles |
+| `GET /movies/semantic?q=casino+heist` | Find films by plot description when the query encoder is available |
 | `GET /movies/{movie_id}` | Get catalogue details for a MovieLens ID |
+
+To test semantic search locally, use the Docker image or set `SEMANTIC_MODEL_DIR` to a folder containing the MiniLM `tokenizer.json` and quantized `model.onnx` downloaded by the Dockerfile.
 
 ## Deployment
 
 - **Render** builds the CPU API using [render.yaml](render.yaml) and the [Dockerfile](Dockerfile). The image includes the 82 MiB [inference bundle](artifacts/serving_32m), and Render checks `/health`.
-- **Vercel** serves the [frontend](frontend) as a static site. Set the `cutlist-api` meta tag in [index.html](frontend/index.html) to the Render HTTPS URL. Set `CORS_ORIGINS` on Render to the exact Vercel origin and then verify a recommendation from the deployed site.
+- **Vercel** serves the [frontend](frontend) as a static site. Import the repository with Root Directory set to `frontend` and set the Vercel environment variable `CUTLIST_API_URL` to the Render HTTPS origin. Set `CORS_ORIGINS` on Render to the exact Vercel origin and then verify a recommendation from the deployed site.
 
 Training data and checkpoints stay local. The [notebooks](notebooks) document data preparation, training, and evaluation. [backend/export_bundle.py](backend/export_bundle.py) exports the frozen serving bundle from the local artifacts.
 
