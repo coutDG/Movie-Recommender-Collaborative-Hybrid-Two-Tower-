@@ -21,7 +21,31 @@
   let limit = PAGE_SIZE;
   let searchTimer;
   let searchRequest;
-  let catalogueResult;
+  const SEARCH_CACHE_KEY = "cutlist-search-v1:" + apiBase;
+  const SEARCH_CACHE_LIMIT = 24;
+  const searchCache = new Map();
+  let latestSearch;
+  try {
+    const entries = JSON.parse(sessionStorage.getItem(SEARCH_CACHE_KEY) || "[]");
+    for (const [key, picks] of entries.slice(-SEARCH_CACHE_LIMIT)) {
+      if (typeof key === "string" && Array.isArray(picks)) searchCache.set(key, picks);
+    }
+  } catch {
+    // Private browsing or a storage limit can leave only the in-memory cache.
+  }
+
+  function rememberSearch(key, picks) {
+    searchCache.delete(key);
+    searchCache.set(key, picks);
+    if (searchCache.size > SEARCH_CACHE_LIMIT) {
+      searchCache.delete(searchCache.keys().next().value);
+    }
+    try {
+      sessionStorage.setItem(SEARCH_CACHE_KEY, JSON.stringify([...searchCache]));
+    } catch {
+      // The in-memory cache still works for this page.
+    }
+  }
 
   function renderCatalogueResults(picks, mode) {
     for (const pick of picks) {
@@ -45,9 +69,10 @@
     try {
       const response = await fetch(apiBase + (mode === "title" ? "/movies/search?" : "/movies/semantic?") + params, { signal: controller.signal });
       if (!response.ok) throw new Error("Catalogue search unavailable.");
-      const { movies: picks } = await response.json();
+      const { movies: picks, source } = await response.json();
       if (controller.signal.aborted) return;
-      catalogueResult = { key, picks };
+      latestSearch = { key, picks };
+      if (mode === "title" || source === "qdrant") rememberSearch(key, picks);
       renderCatalogueResults(picks, mode);
     } catch {
       if (!controller.signal.aborted || controller.signal.reason === "timeout") {
@@ -172,8 +197,14 @@
     if (!localFallback && query.length >= (searchMode === "title" ? 1 : 3)) {
       const mode = searchMode;
       const key = JSON.stringify([mode, query, genre]);
-      if (catalogueResult?.key === key) {
-        renderCatalogueResults(catalogueResult.picks, mode);
+      if (searchCache.has(key)) {
+        const picks = searchCache.get(key);
+        rememberSearch(key, picks);
+        renderCatalogueResults(picks, mode);
+        return;
+      }
+      if (latestSearch?.key === key) {
+        renderCatalogueResults(latestSearch.picks, mode);
         return;
       }
       byId("search-status").textContent = mode === "title" ? "Searching the full catalogue…" : "Searching movie descriptions…";
